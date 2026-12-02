@@ -39,13 +39,13 @@ Or open them in Jupyter and choose *Run All*. Run the notebooks from the reposit
 
 ## Summary of findings
 
-**Q1 — Neural spike patterns.** The three model neurons all fire at 10 Hz on average, so the mean rate cannot tell them apart. In 900 unseen test trains with random parameters, the best classifier based on rate alone reached about 48 % accuracy. The difference lies in the ISI distribution:
+**Q1 — Neural spike patterns.** Three simple models fire at 10 Hz on average: a regular neuron (Normal ISIs, mean 100 ms, SD 5 ms), an irregular Poisson neuron with a 2 ms refractory period, and a bursting neuron (bursts of 3–5 spikes about 5 ms apart, separated by gaps of about 385 ms). The mean rate cannot tell them apart. The difference lies in the ISI distribution:
 
-* regular firing: CV ≈ 0.05, periodic autocorrelogram;
-* irregular (Poisson-like) firing: CV ≈ 1, exponential ISIs, Fano factor ≈ 1;
-* bursting: bimodal ISIs, CV ≈ 2, more than 70 % of ISIs shorter than a quarter of the mean ISI.
+* regular firing: evenly spaced spikes, narrow ISI histogram, CV ≈ 0.05;
+* irregular firing: random gaps, broad skewed ISI histogram, CV ≈ 1;
+* bursting: tight clusters, two-peaked ISI histogram, median ISI ≈ 5 ms vs. mean ≈ 100 ms, CV ≈ 1.7, about 70 % of ISIs shorter than 10 ms.
 
-Four validation checks compare the simulator to theoretical predictions: two temporal (ordering and refractoriness; periodicity), one statistical (long-run rates and the exponential ISI shape) and one edge case (invalid and zero rates). A rate-independent rule (CV < 0.35 → regular; otherwise more than half of the ISIs below a quarter of the mean ISI → bursting; otherwise irregular) classifies 99.9 % of those 900 test trains correctly.
+Four validation checks: C1 ordering and refractory period (temporal), C2 regularity of the regular neuron (temporal), C3 long-run rates and CV ranges (statistical), and C4 reproducibility and very short/long recordings (edge cases). A simple rule (CV < 0.35 → regular; otherwise more than half of the ISIs below 10 ms → bursting; otherwise irregular) classifies 100 % of 900 unseen recordings with random rates correctly.
 
 **Q2 — Laptop market.** Across 1,275 configurations, prices are right-skewed (median €989).
 
